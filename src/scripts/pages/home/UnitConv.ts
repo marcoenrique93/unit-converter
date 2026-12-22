@@ -17,12 +17,12 @@ export default function UnitConv(root: HTMLElement): void {
 }
 
 type Results = {
-  [FEET_UNIT]: number;
   [METERS_UNIT]: number;
-  [GALLONS_UNIT]: number;
+  [FEET_UNIT]: number;
   [LITERS_UNIT]: number;
-  [POUNDS_UNIT]: number;
+  [GALLONS_UNIT]: number;
   [KILOS_UNIT]: number;
+  [POUNDS_UNIT]: number;
 };
 
 type StringOptions = {

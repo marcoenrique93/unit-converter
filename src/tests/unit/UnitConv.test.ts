@@ -18,12 +18,12 @@ describe("convert", () => {
 
     const result = convert(value);
 
-    expect(result.feet).toBe(16.41);
     expect(result.meters).toBe(1.52);
-    expect(result.gallons).toBe(1.32);
+    expect(result.feet).toBe(16.41);
     expect(result.liters).toBe(18.94);
-    expect(result.pounds).toBe(11.02);
+    expect(result.gallons).toBe(1.32);
     expect(result.kilos).toBe(2.27);
+    expect(result.pounds).toBe(11.02);
   });
 });
 
