@@ -1,11 +1,16 @@
 import { describe, it, expect } from "vitest";
 import {
+  buildLengthString,
   buildConversionString,
   convert,
   FEET_UNIT,
   METERS_UNIT,
   roundTo2Decimals,
+  buildVolumeString,
+  buildMassString,
 } from "../../scripts/pages/home/UnitConv";
+
+const LENGTH_RESULT = "5 meters = 16.41 feet | 5 feet = 1.52 meters";
 
 describe("convert", () => {
   it("should correctly convert 5", () => {
@@ -30,6 +35,30 @@ describe("roundTo2Decimals", () => {
   });
 });
 
+describe("buildLengthString", () => {
+  it("should correctly build a length string", () => {
+    const result = buildLengthString(5, 1.52, 16.41);
+
+    expect(result).toBe(LENGTH_RESULT);
+  });
+});
+
+describe("buildVolumeString", () => {
+  it("should correctly build a volume string", () => {
+    const result = buildVolumeString(5, 18.94, 1.32);
+
+    expect(result).toBe(`5 liters = 1.32 gallons | 5 gallons = 18.94 liters`);
+  });
+});
+
+describe("buildMassString", () => {
+  it("should correctly build a mass string", () => {
+    const result = buildMassString(5, 2.27, 11.02);
+
+    expect(result).toBe(`5 kilos = 11.02 pounds | 5 pounds = 2.27 kilos`);
+  });
+});
+
 describe("buildConversionString", () => {
   it("should correctly build value 5 for feet/meters", () => {
     const result = buildConversionString(
@@ -44,6 +73,6 @@ describe("buildConversionString", () => {
       },
     );
 
-    expect(result).toBe("5 meters = 16.41 feet | 5 feet = 1.52 meters");
+    expect(result).toBe(LENGTH_RESULT);
   });
 });

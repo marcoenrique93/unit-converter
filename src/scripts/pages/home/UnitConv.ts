@@ -51,40 +51,22 @@ function useResultsDisplay(root: HTMLElement): {
   const massEl = root.querySelector("[data-mass]")!;
 
   function displayResults(value: number, conversionResults: Results) {
-    const lengthStr = buildConversionString(
+    const lengthStr = buildLengthString(
       value,
-      {
-        unit: METERS_UNIT,
-        result: conversionResults[FEET_UNIT],
-      },
-      {
-        unit: FEET_UNIT,
-        result: conversionResults[METERS_UNIT],
-      },
+      conversionResults[METERS_UNIT],
+      conversionResults[FEET_UNIT],
     );
 
-    const volumeStr = buildConversionString(
+    const volumeStr = buildVolumeString(
       value,
-      {
-        unit: LITERS_UNIT,
-        result: conversionResults[GALLONS_UNIT],
-      },
-      {
-        unit: GALLONS_UNIT,
-        result: conversionResults[LITERS_UNIT],
-      },
+      conversionResults[LITERS_UNIT],
+      conversionResults[GALLONS_UNIT],
     );
 
-    const massStr = buildConversionString(
+    const massStr = buildMassString(
       value,
-      {
-        unit: KILOS_UNIT,
-        result: conversionResults[POUNDS_UNIT],
-      },
-      {
-        unit: POUNDS_UNIT,
-        result: conversionResults[KILOS_UNIT],
-      },
+      conversionResults[KILOS_UNIT],
+      conversionResults[POUNDS_UNIT],
     );
 
     lengthEl.textContent = lengthStr;
@@ -110,6 +92,56 @@ function roundTo2Decimals(number: number): number {
   return Math.round(number * 100) / 100;
 }
 
+function buildLengthString(
+  value: number,
+  meters: number,
+  feet: number,
+): string {
+  return buildConversionString(
+    value,
+    {
+      unit: METERS_UNIT,
+      result: feet,
+    },
+    {
+      unit: FEET_UNIT,
+      result: meters,
+    },
+  );
+}
+
+function buildVolumeString(
+  value: number,
+  liters: number,
+  gallons: number,
+): string {
+  return buildConversionString(
+    value,
+    {
+      unit: LITERS_UNIT,
+      result: gallons,
+    },
+    {
+      unit: GALLONS_UNIT,
+      result: liters,
+    },
+  );
+}
+
+function buildMassString(value: number, kilos: number, pounds: number): string {
+  return buildConversionString(
+    value,
+    {
+      unit: KILOS_UNIT,
+      result: pounds,
+    },
+    {
+      unit: POUNDS_UNIT,
+      result: kilos,
+    },
+  );
+}
+
 function buildConversionString(
   value: number,
   primary: StringOptions,
@@ -123,5 +155,8 @@ export {
   FEET_UNIT,
   convert,
   roundTo2Decimals,
+  buildLengthString,
+  buildVolumeString,
+  buildMassString,
   buildConversionString,
 };
