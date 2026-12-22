@@ -1,3 +1,21 @@
+export default function UnitConv(root: HTMLElement): void {
+  const { displayResults } = useResultsDisplay(root);
+
+  const form = root.querySelector<HTMLFormElement>("[data-form]")!;
+
+  form.addEventListener("submit", handleSubmit);
+
+  function handleSubmit(e: SubmitEvent) {
+    e.preventDefault();
+
+    const value = Number(new FormData(form).get("value"));
+
+    const conversionResults = convert(value);
+
+    displayResults(value, conversionResults);
+  }
+}
+
 type Results = {
   [FEET_UNIT]: number;
   [METERS_UNIT]: number;
@@ -24,6 +42,59 @@ const LITERS_UNIT = "liters";
 const GALLONS_UNIT = "gallons";
 const KILOS_UNIT = "kilos";
 const POUNDS_UNIT = "pounds";
+
+function useResultsDisplay(root: HTMLElement): {
+  displayResults: (value: number, conversionResults: Results) => void;
+} {
+  const lengthEl = root.querySelector("[data-length]")!;
+  const volumeEl = root.querySelector("[data-volume]")!;
+  const massEl = root.querySelector("[data-mass]")!;
+
+  function displayResults(value: number, conversionResults: Results) {
+    const lengthStr = buildConversionString(
+      value,
+      {
+        unit: METERS_UNIT,
+        result: conversionResults[FEET_UNIT],
+      },
+      {
+        unit: FEET_UNIT,
+        result: conversionResults[METERS_UNIT],
+      },
+    );
+
+    const volumeStr = buildConversionString(
+      value,
+      {
+        unit: LITERS_UNIT,
+        result: conversionResults[GALLONS_UNIT],
+      },
+      {
+        unit: GALLONS_UNIT,
+        result: conversionResults[LITERS_UNIT],
+      },
+    );
+
+    const massStr = buildConversionString(
+      value,
+      {
+        unit: KILOS_UNIT,
+        result: conversionResults[POUNDS_UNIT],
+      },
+      {
+        unit: POUNDS_UNIT,
+        result: conversionResults[KILOS_UNIT],
+      },
+    );
+
+    lengthEl.textContent = lengthStr;
+    volumeEl.textContent = volumeStr;
+    massEl.textContent = massStr;
+  }
+
+  return { displayResults };
+}
+
 function convert(value: number): Results {
   return {
     feet: roundTo2Decimals(value * CONVERSIONS.meterToFeet),
